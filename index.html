@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blush & Bloom Salon</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="./images/logo.webp" alt="logo">
+            </a>
+
+            <nav class="navbar" id="navbar">
+                <a href="#home">Home</a>
+                <a href="#services">Service</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#about">About us</a>
+                <a href="#contact">Conatct</a>
+            </nav>
+
+
+            <div class="menu-icon" id="menu-icon">
+                ☰
+            </div>
+        </div>
+    </header>
+
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="hero-subtitle">
+                WELCOME TO BLUSH & BLOOM SALON
+            </p>
+
+            <h1>
+                Enhance Your Beauty,<br>
+                <span>Bloom With Confidence</span>
+            </h1>
+
+            <p class="hero-text">
+                Experience luxury beauty services and personalized
+                care in a relaxing and elegant atmosphere.
+            </p>
+
+            <a href="#contact" class="hero-btn">Book Appointment</a>
+
+        </div>
+
+    </section>
+
+
+    <section class="services" id="services">
+
+        <div class="section-heading">
+            <p>WHAT WE OFFER</p>
+            <h2>Our Beauty Services</h2>
+            <span>Discover the perfect beauty treatment for you.</span>
+        </div>
+
+        <div class="services-container">
+
+            <div class="service-card">
+                <img src="./images/hair.webp" alt="Haircut and Styling">
+                <h3>Haircut & Styling</h3>
+                <p>Professional haircuts and beautiful styling for every occasion.</p>
+                <h4>Rs. 2,000</h4>
+            </div>
+
+            <div class="service-card">
+                <img src="./images/facial.webp" alt="Facial Treatment">
+                <h3>Facial Treatment</h3>
+                <p>Refresh your skin with our relaxing facial treatments.</p>
+                <h4>Rs. 2,500</h4>
+            </div>
+
+            <div class="service-card">
+                <img src="./bridal.webp" alt="Makeup">
+                <h3>Bridal & Party Makeup</h3>
+                <p>Beautiful makeup looks for your special moments.</p>
+                <h4>Rs. 5,000</h4>
+            </div>
+
+            <div class="service-card">
+                <img src="./images/nails.webp" alt="Nail Care">
+                <h3>Manicure & Pedicure</h3>
+                <p>Pamper your hands and feet with relaxing treatments and beautiful polish finishes.</p>
+                <h4>Rs. 1,500</h4>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GALLERY SECTION -->
+
+    <section class="gallery" id="gallery">
+
+        <div class="section-heading">
+            <p>OUR BEAUTY COLLECTION</p>
+            <h2>Our Gallery</h2>
+            <span>Explore our beauty transformations and services.</span>
+        </div>
+
+        <!-- FILTER BUTTONS -->
+
+        <div class="gallery-buttons">
+
+            <button class="filter-btn active" data-category="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-category="makeup">
+                Makeup
+            </button>
+
+            <button class="filter-btn" data-category="hair">
+                Hair
+            </button>
+
+            <button class="filter-btn" data-category="nails">
+                Manicure & Pedicure
+            </button>
+
+            <button class="filter-btn" data-category="facial">
+                Facial
+            </button>
+
+        </div>
+
+        <!-- GALLERY IMAGES -->
+
+        <div class="gallery-container" id="gallery-container">
+        </div>
+
+    </section>
+
+    <!-- ===============================
+     ABOUT US SECTION
+================================ -->
+
+    <section class="about" id="about">
+
+        <div class="section-heading">
+            <p>WHO WE ARE</p>
+            <h2>About Blush & Bloom</h2>
+            <span>Where Beauty Blooms</span>
+        </div>
+
+        <div class="about-container">
+
+            <!-- ROW 1: EXTERIOR -->
+
+            <div class="about-row">
+
+                <div class="about-image">
+                    <img src="./images/interior.webp" alt="Blush & Bloom Salon Exterior">
+                </div>
+
+                <div class="about-content">
+
+                    <p class="about-subtitle">WELCOME TO OUR SALON</p>
+
+                    <h2>A Beautiful Place for Your Beauty</h2>
+
+                    <p>
+                        Welcome to Blush & Bloom Salon, a place where beauty,
+                        elegance and care come together. Our salon is designed
+                        to provide a welcoming and relaxing experience for
+                        every client.
+                    </p>
+
+                    <p>
+                        We believe that every visit should make you feel
+                        special, comfortable and confident.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROW 2: INTERIOR -->
+
+            <div class="about-row reverse">
+
+                <div class="about-image">
+                    <img src="./images/exterior.webp" alt="Beauticians Working at Blush & Bloom Salon">
+                </div>
+
+                <div class="about-content">
+
+                    <p class="about-subtitle">OUR PROFESSIONAL TEAM</p>
+
+                    <h2>Beauty Care With Passion</h2>
+
+                    <p>
+                        At Blush & Bloom Salon, our skilled beauticians are
+                        dedicated to providing quality beauty services with
+                        care and attention.
+
+
+                        From makeup and hairstyling to skincare and nail care,
+                        we focus on making every client feel beautiful and
+                        confident.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===============================
+     TESTIMONIALS SECTION
+================================ -->
+
+    <section class="testimonials" id="testimonials">
+
+        <div class="section-heading">
+            <p>CLIENT EXPERIENCES</p>
+            <h2>What Our Clients Say</h2>
+            <span>Real happiness, beautiful experiences.</span>
+        </div>
+
+        <div class="testimonial-container">
+
+            <!-- REVIEW 1 -->
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    I had a wonderful experience at Blush & Bloom Salon.
+                    The staff was professional and friendly. I absolutely
+                    loved my makeup!
+                </p>
+
+                <h3>Sarah Ahmed</h3>
+                <span>Bridal Makeup</span>
+            </div>
+
+
+            <!-- REVIEW 2 -->
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    The salon has such a beautiful atmosphere. My hair
+                    styling was exactly what I wanted. Highly recommended!
+
+                </p>
+
+                <h3>Ayesha Khan</h3>
+                <span>Hair Styling</span>
+            </div>
+
+
+            <!-- REVIEW 3 -->
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    Amazing skincare service and a very relaxing experience.
+                    The beauticians are talented and take great care of
+                    their clients.
+                </p>
+
+                <h3>Hira Malik</h3>
+                <span>Facial Treatment</span>
+            </div>
+
+
+            <!-- REVIEW 4 -->
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    I loved my nail art! The finishing was beautiful and
+                    the staff made sure everything was perfect.
+                </p>
+
+                <h3>Maria Qasim</h3>
+                <span>Manicure & Pedicure</span>
+            </div>
+
+
+            <!-- REVIEW 5 -->
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    Such a lovely salon with a peaceful environment.
+                    My party makeup looked gorgeous and lasted beautifully.
+                </p>
+
+                <h3>Fatima Noor</h3>
+                <span>Party Makeup</span>
+            </div>
+
+
+            <!-- REVIEW 6 -->
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    The team is very caring and professional. I enjoyed
+                    my hair treatment and will definitely visit again.
+                </p>
+
+                <h3>Zoya Ali</h3>
+                <span>Hair Treatment</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===============================
+     CONTACT & APPOINTMENT SECTION
+================================ -->
+
+    <section class="contact" id="contact">
+
+        <div class="section-heading">
+            <p>GET IN TOUCH</p>
+            <h2>Book Your Appointment</h2>
+            <span>We would love to make you feel beautiful.</span>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-info">
+
+                <h2>Let's Connect</h2>
+
+                <p>
+                    Visit Blush & Bloom Salon and enjoy a relaxing
+                    beauty experience with our professional team.
+                </p>
+
+                <div class="contact-detail">
+                    <h3>Our Address</h3>
+                    <p>Bahawalpur, Pakistan</p>
+                </div>
+
+                <div class="contact-detail">
+                    <h3>Phone Number</h3>
+                    <p>+92 300 1234567</p>
+                </div>
+
+                <div class="contact-detail">
+                    <h3>Email Address</h3>
+                    <p>blushandbloom@gmail.com</p>
+                </div>
+
+                <div class="contact-detail">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Saturday: 10 AM - 8 PM</p>
+                </div>
+
+            </div>
+
+
+            <!-- APPOINTMENT FORM -->
+
+            <div class="appointment-form">
+
+                <h2>Make an Appointment</h2>
+
+                <form id="booking-form">
+
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">Select Service</label>
+                        <select id="service" required>
+                            <option value="">Choose a service</option>
+                            <option>Bridal & Party Makeup</option>
+                            <option>Haircut & Styling</option>
+                            <option>Manicure & Pedicure</option>
+                            <option>Facial Treatment</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Preferred Time</label>
+                        <input type="time" id="time" required>
+                    </div>
+
+                    <button type="submit" class="appointment-btn">
+                        Book Appointment
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER SECTION -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- BRAND -->
+
+            <div class="footer-box">
+
+                <img src="./images/logo.webp" alt="Blush & Bloom Logo">
+
+                <h2>Blush & Bloom</h2>
+
+                <p>
+                    Where Beauty Blooms. We provide professional beauty
+                    services with care, elegance and passion.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="footer-box">
+
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#about">About Us</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#contact">Contact</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- OUR SERVICES -->
+
+            <div class="footer-box">
+
+                <h3>Our Services</h3>
+
+                <div class="footer-links">
+
+                    <a href="#services">Bridal Makeup</a>
+                    <a href="#services">Hair Styling</a>
+                    <a href="#services">Manicure</a>
+                    <a href="#services">Pedicure</a>
+                    <a href="#services">Facial Treatment</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-box">
+
+                <h3>Contact Us</h3>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Bahawalpur, Pakistan
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +92 300 1234567
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    blushandbloom@gmail.com
+                </p>
+
+                <div class="social-links">
+
+                    <a href="https://www.instagram.com/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/" target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="footer-bottom">
+
+            <p>© 2026 Blush & Bloom Salon. All Rights Reserved.</p>
+
+        </div>
+
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+
+    <a href="https://wa.me/923001234567" class="whatsapp-btn" target="_blank" rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+
+    </a>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
