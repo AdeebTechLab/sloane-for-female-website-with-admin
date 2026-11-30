@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beauty Collection | Blush & Bloom Salon</title>
+
+    <link rel="stylesheet" href="./shop.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="shop-header">
+
+        <div class="shop-logo">
+
+            <!-- Logo -->
+            <a href="#home" class="logo">
+                <img src="./images/logo.webp" alt="Blush & Bloom Logo">
+            </a>
+
+        </div>
+
+
+        <nav class="shop-navigation">
+
+            <a href="./index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="./index.html#services">
+                Services
+            </a>
+
+            <a href="./index.html#contact">
+                Contact
+            </a>
+
+            <a href="#products" class="cart-link">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                Cart
+
+                <span id="cart-count">0</span>
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================= SHOP HERO ================= -->
+
+    <section class="shop-hero">
+
+        <div class="shop-hero-content">
+
+            <span class="shop-subtitle">
+                YOUR BEAUTY, YOUR WAY
+            </span>
+
+            <h1>
+                Discover Your <span>Beauty</span>
+            </h1>
+
+            <p>
+                Explore our beautiful collection of makeup,
+                skincare and fragrances. Find your everyday
+                beauty essentials in one place.
+            </p>
+
+            <a href="#products" class="shop-hero-btn">
+                Explore Collection
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= PRODUCTS SECTION ================= -->
+
+    <main class="shop-main" id="products">
+
+        <div class="shop-heading">
+
+            <span>CURATED FOR YOU</span>
+
+            <h2>
+                Our Beauty Collection
+            </h2>
+
+            <p>
+                Little essentials that make every day beautiful.
+            </p>
+
+        </div>
+
+
+
+        <!-- SEARCH -->
+
+        <div class="shop-toolbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="product-search"
+                    placeholder="Search beauty products..."
+                    autocomplete="off">
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CATEGORY FILTERS -->
+
+        <div class="category-filters" id="category-filters">
+
+            <button
+                type="button"
+                class="category-btn active"
+                data-category="all">
+
+                All Products
+
+            </button>
+
+
+            <button
+                type="button"
+                class="category-btn"
+                data-category="beauty">
+
+                Makeup & Beauty
+
+            </button>
+
+
+            <button
+                type="button"
+                class="category-btn"
+                data-category="skin-care">
+
+                Skin Care
+
+            </button>
+
+
+            <button
+                type="button"
+                class="category-btn"
+                data-category="fragrances">
+
+                Fragrances
+
+            </button>
+
+        </div>
+
+
+
+        <!-- PRODUCT STATUS -->
+
+        <p id="product-status" class="product-status">
+            Loading beauty products...
+        </p>
+
+
+
+        <!-- PRODUCTS GRID -->
+
+        <div class="products-grid" id="products-grid">
+
+            <!-- Products will load from API -->
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ================= BEAUTY MESSAGE ================= -->
+
+    <section class="beauty-message">
+
+        <div>
+
+            <span>A LITTLE BEAUTY NOTE</span>
+
+            <h2>
+                Feel Beautiful. Be Confident.
+            </h2>
+
+            <p>
+                Beauty is all about expressing yourself.
+                Choose the products that make you feel amazing.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="shop-footer">
+
+        <div class="footer-brand">
+
+            <h2>
+                Blush <span>&</span> Bloom
+            </h2>
+
+            <p>
+                Your beauty, our passion.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="./index.html">Home</a>
+
+            <a href="./index.html#services">Services</a>
+
+            <a href="./index.html#contact">Contact</a>
+
+        </div>
+
+
+        <p class="copyright">
+            © 2026 Blush & Bloom Salon. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="./home product.js"></script>
+
+</body>
+
+</html>

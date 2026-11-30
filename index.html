@@ -12,24 +12,40 @@
 
 
 <body>
+
+    <!-- HEADER SECTION -->
     <header class="header">
         <div class="container">
-            <a href="#" class="logo">
-                <img src="./images/logo.webp" alt="logo">
+
+            <!-- Logo -->
+            <a href="#home" class="logo">
+                <img src="./images/logo.webp" alt="Blush & Bloom Logo">
             </a>
 
+            <!-- Navigation -->
             <nav class="navbar" id="navbar">
-                <a href="#home">Home</a>
-                <a href="#services">Service</a>
-                <a href="#gallery">Gallery</a>
-                <a href="#about">About us</a>
-                <a href="#contact">Conatct</a>
-            </nav>
+
+    <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <a href="admin.html" class="admin-btn">
+        <i class="fa-solid fa-user-gear"></i>
+        Admin
+    </a>
+
+</nav>
 
 
+            <!-- Hamburger -->
             <div class="menu-icon" id="menu-icon">
-                ☰
+                <i class="fa-solid fa-bars"></i>
             </div>
+
         </div>
     </header>
 
@@ -38,81 +54,286 @@
 
         <div class="hero-content">
 
-            <p class="hero-subtitle">
-                WELCOME TO BLUSH & BLOOM SALON
-            </p>
+            <span class="hero-subtitle">
+                WELCOME TO BLUSH & BLOOM
+            </span>
 
             <h1>
-                Enhance Your Beauty,<br>
-                <span>Bloom With Confidence</span>
+                Beauty Begins <br>
+                With <span>Self Love</span>
             </h1>
 
             <p class="hero-text">
-                Experience luxury beauty services and personalized
-                care in a relaxing and elegant atmosphere.
+                Discover a place where beauty meets elegance.
+                Let our experts pamper you and bring out your
+                natural beauty.
             </p>
 
-            <a href="#contact" class="hero-btn">Book Appointment</a>
+            <div class="hero-buttons">
+                <a href="#contact" class="hero-btn">Book Appointment</a>
+                <a href="#services" class="explore-btn">Explore Services</a>
+            </div>
 
         </div>
 
     </section>
 
+
+    <!-- SERVICES SECTION -->
 
     <section class="services" id="services">
 
         <div class="section-heading">
-            <p>WHAT WE OFFER</p>
-            <h2>Our Beauty Services</h2>
-            <span>Discover the perfect beauty treatment for you.</span>
+
+            <p>✦ OUR BEAUTY COLLECTION ✦</p>
+
+            <h2>Services Made For You</h2>
+
+            <span>
+                Little moments of care, a beautiful feeling of confidence.
+            </span>
+
         </div>
+
 
         <div class="services-container">
 
-            <div class="service-card">
-                <img src="./images/hair.webp" alt="Haircut and Styling">
-                <h3>Haircut & Styling</h3>
-                <p>Professional haircuts and beautiful styling for every occasion.</p>
-                <h4>Rs. 2,000</h4>
-            </div>
+
+            <!-- HAIR SERVICE -->
 
             <div class="service-card">
-                <img src="./images/facial.webp" alt="Facial Treatment">
-                <h3>Facial Treatment</h3>
-                <p>Refresh your skin with our relaxing facial treatments.</p>
-                <h4>Rs. 2,500</h4>
+
+                <div class="service-image">
+
+                    <img src="./images/hair.webp" alt="Haircut and Styling">
+
+                </div>
+
+                <div class="service-info">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+
+                    <span class="service-tag">HAIR CARE</span>
+
+                    <h3>Haircut & Styling</h3>
+
+                    <p>
+                        Professional haircuts and beautiful styling
+                        for every occasion.
+                    </p>
+
+                    <a href="#contact" class="service-link">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
             </div>
 
-            <div class="service-card">
-                <img src="./bridal.webp" alt="Makeup">
-                <h3>Bridal & Party Makeup</h3>
-                <p>Beautiful makeup looks for your special moments.</p>
-                <h4>Rs. 5,000</h4>
-            </div>
+
+
+            <!-- FACIAL SERVICE -->
 
             <div class="service-card">
-                <img src="./images/nails.webp" alt="Nail Care">
-                <h3>Manicure & Pedicure</h3>
-                <p>Pamper your hands and feet with relaxing treatments and beautiful polish finishes.</p>
-                <h4>Rs. 1,500</h4>
+
+                <div class="service-image">
+
+                    <img src="./images/facial.webp" alt="Facial Treatment">
+
+                </div>
+
+                <div class="service-info">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+
+                    <span class="service-tag">SKIN CARE</span>
+
+                    <h3>Facial Treatment</h3>
+
+                    <p>
+                        Refresh your skin with our relaxing
+                        and refreshing facial treatments.
+                    </p>
+
+                    <a href="#contact" class="service-link">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
             </div>
+
+
+
+            <!-- MAKEUP SERVICE -->
+
+            <div class="service-card">
+
+                <div class="service-image">
+
+                    <img src="./images/bridal1.webp" alt="Bridal and Party Makeup">
+
+                </div>
+
+                <div class="service-info">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-paintbrush"></i>
+                    </div>
+
+                    <span class="service-tag">MAKEUP</span>
+
+                    <h3>Bridal & Party Makeup</h3>
+
+                    <p>
+                        Gorgeous makeup looks for weddings,
+                        parties and your special moments.
+                    </p>
+
+                    <a href="#contact" class="service-link">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- NAIL SERVICE -->
+
+            <div class="service-card">
+
+                <div class="service-image">
+
+                    <img src="./images/nails.webp" alt="Manicure and Pedicure">
+
+                </div>
+
+                <div class="service-info">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-hand-sparkles"></i>
+                    </div>
+
+                    <span class="service-tag">NAIL CARE</span>
+
+                    <h3>Manicure & Pedicure</h3>
+
+                    <p>
+                        Pamper your hands and feet with
+                        relaxing and refreshing treatments.
+                    </p>
+
+                    <a href="#contact" class="service-link">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
 
         </div>
 
     </section>
 
 
-    <!-- GALLERY SECTION -->
 
+    <!-- SHOP SECTION -->
+
+    <section class="shop-section" id="shop">
+
+        <div class="shop-heading">
+            <span>THE BLUSH & BLOOM COLLECTION</span>
+            <h2>Beauty, Curated for You</h2>
+            <p>Little essentials that make your beauty routine special.</p>
+        </div>
+
+        <div class="shop-container">
+
+            <!-- LEFT: IMAGE SLIDER -->
+
+            <div class="shop-slider" id="shop-slider">
+
+                <div class="shop-slider-track" id="shop-slider-track">
+                    <!-- Images JavaScript se add hongi -->
+                </div>
+
+                <div class="shop-image-overlay">
+                    <span>OUR BEAUTY PICKS</span>
+                </div>
+
+                <button class="shop-arrow shop-prev" id="shop-prev" aria-label="Previous image">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <button class="shop-arrow shop-next" id="shop-next" aria-label="Next image">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="shop-dots" id="shop-dots"></div>
+
+            </div>
+
+            <!-- RIGHT: FIXED TEXT -->
+
+            <div class="shop-details">
+
+                <span class="shop-label">A LITTLE SELF-CARE</span>
+
+                <h2>
+                    Beauty That
+                    <em>Begins With Care.</em>
+                </h2>
+
+                <div class="shop-line"></div>
+
+                <p>
+                    Discover our carefully selected beauty essentials,
+                    created to bring a little more care into your everyday
+                    routine. From skincare favourites to haircare must-haves,
+                    explore a collection that celebrates confidence,
+                    comfort and the beauty of self-care.
+                </p>
+
+                <a href="shop.html" class="shop-button">
+                    Explore Our Products
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <div class="shop-note">
+                    <i class="fas fa-heart"></i>
+                    <span>Made for your everyday beauty ritual</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <!-- GALLERY SECTION -->
     <section class="gallery" id="gallery">
 
         <div class="section-heading">
-            <p>OUR BEAUTY COLLECTION</p>
-            <h2>Our Gallery</h2>
-            <span>Explore our beauty transformations and services.</span>
+            <p>✦ OUR BEAUTY COLLECTION ✦</p>
+            <h2>Beauty In Every Detail</h2>
+            <span>
+                A glimpse of our work, creativity and beautiful transformations.
+            </span>
         </div>
 
-        <!-- FILTER BUTTONS -->
+        <!-- GALLERY FILTERS -->
 
         <div class="gallery-buttons">
 
@@ -143,6 +364,11 @@
         <div class="gallery-container" id="gallery-container">
         </div>
 
+        <div class="gallery-bottom">
+            <p>Every look tells a beautiful story.</p>
+            <span>✿</span>
+        </div>
+
     </section>
 
     <!-- ===============================
@@ -150,189 +376,112 @@
 ================================ -->
 
     <section class="about" id="about">
-
-        <div class="section-heading">
-            <p>WHO WE ARE</p>
-            <h2>About Blush & Bloom</h2>
-            <span>Where Beauty Blooms</span>
-        </div>
-
         <div class="about-container">
-
-            <!-- ROW 1: EXTERIOR -->
-
-            <div class="about-row">
-
-                <div class="about-image">
-                    <img src="./images/interior.webp" alt="Blush & Bloom Salon Exterior">
-                </div>
-
-                <div class="about-content">
-
-                    <p class="about-subtitle">WELCOME TO OUR SALON</p>
-
-                    <h2>A Beautiful Place for Your Beauty</h2>
-
-                    <p>
-                        Welcome to Blush & Bloom Salon, a place where beauty,
-                        elegance and care come together. Our salon is designed
-                        to provide a welcoming and relaxing experience for
-                        every client.
-                    </p>
-
-                    <p>
-                        We believe that every visit should make you feel
-                        special, comfortable and confident.
-                    </p>
-
-                </div>
-
+            <div class="about-image">
+                <img src="./images/about.webp" alt="Blush & Bloom Salon Interior">
             </div>
-
-
-            <!-- ROW 2: INTERIOR -->
-
-            <div class="about-row reverse">
-
-                <div class="about-image">
-                    <img src="./images/exterior.webp" alt="Beauticians Working at Blush & Bloom Salon">
+            <div class="about-content">
+                <span class="about-welcome">Welcome To</span>
+                <h2><span>BLUSH</span> & BLOOM SALON</h2>
+                <p>
+                    At Blush & Bloom Salon, we believe that beauty comes from confidence. Our professional team is
+                    dedicated to providing you the best beauty services with high-quality products in a welcoming and
+                    hygienic environment.
+                </p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>Professional<br>Beauticians</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fa-solid fa-award"></i>
+                        <span>High Quality<br>Products</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fa-solid fa-shield-heart"></i>
+                        <span>Hygienic & Safe<br>Environment</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fa-solid fa-star"></i>
+                        <span>Customer<br>Satisfaction</span>
+                    </div>
                 </div>
-
-                <div class="about-content">
-
-                    <p class="about-subtitle">OUR PROFESSIONAL TEAM</p>
-
-                    <h2>Beauty Care With Passion</h2>
-
-                    <p>
-                        At Blush & Bloom Salon, our skilled beauticians are
-                        dedicated to providing quality beauty services with
-                        care and attention.
-
-
-                        From makeup and hairstyling to skincare and nail care,
-                        we focus on making every client feel beautiful and
-                        confident.
-
-                    </p>
-
-                </div>
-
             </div>
-
         </div>
-
     </section>
-
     <!-- ===============================
      TESTIMONIALS SECTION
 ================================ -->
 
     <section class="testimonials" id="testimonials">
-
         <div class="section-heading">
             <p>CLIENT EXPERIENCES</p>
             <h2>What Our Clients Say</h2>
             <span>Real happiness, beautiful experiences.</span>
+            <div class="heading-flower">❀</div>
         </div>
-
         <div class="testimonial-container">
-
-            <!-- REVIEW 1 -->
-
             <div class="testimonial-card">
+                <div class="client-icon"><i class="fa-solid fa-user"></i></div>
+                <span class="quote">”</span>
                 <div class="stars">★★★★★</div>
-
-                <p>
-                    I had a wonderful experience at Blush & Bloom Salon.
-                    The staff was professional and friendly. I absolutely
-                    loved my makeup!
-                </p>
-
-                <h3>Sarah Ahmed</h3>
-                <span>Bridal Makeup</span>
+                <p>I had a wonderful experience at Blush & Bloom Salon. The staff was professional and friendly. I
+                    absolutely loved my makeup!</p>
+                <span class="service-name">Bridal Makeup</span>
+                <span class="card-flower">❀</span>
+                <span class="card-leaves">❧</span>
             </div>
-
-
-            <!-- REVIEW 2 -->
-
             <div class="testimonial-card">
+                <div class="client-icon"><i class="fa-solid fa-user"></i></div>
+                <span class="quote">”</span>
                 <div class="stars">★★★★★</div>
-
-                <p>
-                    The salon has such a beautiful atmosphere. My hair
-                    styling was exactly what I wanted. Highly recommended!
-
-                </p>
-
-                <h3>Ayesha Khan</h3>
-                <span>Hair Styling</span>
+                <p>The salon has such a beautiful atmosphere. My hair styling was exactly what I wanted. Highly
+                    recommended!</p>
+                <span class="service-name">Hair Styling</span>
+                <span class="card-flower">❀</span>
+                <span class="card-leaves">❧</span>
             </div>
-
-
-            <!-- REVIEW 3 -->
-
             <div class="testimonial-card">
+                <div class="client-icon"><i class="fa-solid fa-user"></i></div>
+                <span class="quote">”</span>
                 <div class="stars">★★★★★</div>
-
-                <p>
-                    Amazing skincare service and a very relaxing experience.
-                    The beauticians are talented and take great care of
-                    their clients.
-                </p>
-
-                <h3>Hira Malik</h3>
-                <span>Facial Treatment</span>
+                <p>Amazing skincare service and a very relaxing experience. The beauticians are talented and caring.</p>
+                <span class="service-name">Facial Treatment</span>
+                <span class="card-flower">❀</span>
+                <span class="card-leaves">❧</span>
             </div>
-
-
-            <!-- REVIEW 4 -->
-
             <div class="testimonial-card">
+                <div class="client-icon"><i class="fa-solid fa-user"></i></div>
+                <span class="quote">”</span>
                 <div class="stars">★★★★★</div>
-
-                <p>
-                    I loved my nail art! The finishing was beautiful and
-                    the staff made sure everything was perfect.
-                </p>
-
-                <h3>Maria Qasim</h3>
-                <span>Manicure & Pedicure</span>
+                <p>I loved my nail art! The finishing was beautiful and the staff made sure everything was perfect.</p>
+                <span class="service-name">Manicure & Pedicure</span>
+                <span class="card-flower">❀</span>
+                <span class="card-leaves">❧</span>
             </div>
-
-
-            <!-- REVIEW 5 -->
-
             <div class="testimonial-card">
+                <div class="client-icon"><i class="fa-solid fa-user"></i></div>
+                <span class="quote">”</span>
                 <div class="stars">★★★★★</div>
-
-                <p>
-                    Such a lovely salon with a peaceful environment.
-                    My party makeup looked gorgeous and lasted beautifully.
-                </p>
-
-                <h3>Fatima Noor</h3>
-                <span>Party Makeup</span>
+                <p>Such a lovely salon with a peaceful environment. My party makeup looked gorgeous.</p>
+                <span class="service-name">Party Makeup</span>
+                <span class="card-flower">❀</span>
+                <span class="card-leaves">❧</span>
             </div>
-
-
-            <!-- REVIEW 6 -->
-
             <div class="testimonial-card">
+                <div class="client-icon"><i class="fa-solid fa-user"></i></div>
+                <span class="quote">”</span>
                 <div class="stars">★★★★★</div>
-
-                <p>
-                    The team is very caring and professional. I enjoyed
-                    my hair treatment and will definitely visit again.
-                </p>
-
-                <h3>Zoya Ali</h3>
-                <span>Hair Treatment</span>
+                <p>The team is very caring and professional. I enjoyed my hair treatment and will definitely visit
+                    again.</p>
+                <span class="service-name">Hair Treatment</span>
+                <span class="card-flower">❀</span>
+                <span class="card-leaves">❧</span>
             </div>
-
         </div>
-
     </section>
+
+
 
     <!-- ===============================
      CONTACT & APPOINTMENT SECTION
@@ -348,196 +497,146 @@
 
         <div class="contact-container">
 
-            <!-- CONTACT INFORMATION -->
-
             <div class="contact-info">
+                <h2>Let's Connect <span>♡</span></h2>
 
-                <h2>Let's Connect</h2>
-
-                <p>
-                    Visit Blush & Bloom Salon and enjoy a relaxing
-                    beauty experience with our professional team.
-                </p>
+                <p>Visit Blush & Bloom Salon and enjoy a relaxing beauty experience with our professional team.</p>
 
                 <div class="contact-detail">
-                    <h3>Our Address</h3>
-                    <p>Bahawalpur, Pakistan</p>
+                    <div class="detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <h3>Our Address</h3>
+                        <p>Bahawalpur, Pakistan</p>
+                    </div>
                 </div>
 
                 <div class="contact-detail">
-                    <h3>Phone Number</h3>
-                    <p>+92 300 1234567</p>
+                    <div class="detail-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <h3>Phone Number</h3>
+                        <p>+92 300 1234567</p>
+                    </div>
                 </div>
 
                 <div class="contact-detail">
-                    <h3>Email Address</h3>
-                    <p>blushandbloom@gmail.com</p>
+                    <div class="detail-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <h3>Email Address</h3>
+                        <p>blushandbloom@gmail.com</p>
+                    </div>
                 </div>
 
                 <div class="contact-detail">
-                    <h3>Opening Hours</h3>
-                    <p>Monday - Saturday: 10 AM - 8 PM</p>
+                    <div class="detail-icon"><i class="fa-regular fa-clock"></i></div>
+                    <div>
+                        <h3>Opening Hours</h3>
+                        <p>Monday - Saturday: 10 AM - 8 PM</p>
+                    </div>
                 </div>
-
             </div>
 
-
-            <!-- APPOINTMENT FORM -->
-
             <div class="appointment-form">
-
                 <h2>Make an Appointment</h2>
 
                 <form id="booking-form">
 
-                    <div class="form-group">
-                        <label for="fullname">Full Name</label>
-                        <input type="text" id="fullname" placeholder="Enter your name" required>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service">Select Service</label>
+                            <select id="service" required>
+                                <option value="">Choose a service</option>
+                                <option>Bridal & Party Makeup</option>
+                                <option>Haircut & Styling</option>
+                                <option>Manicure & Pedicure</option>
+                                <option>Facial Treatment</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" required>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="service">Select Service</label>
-                        <select id="service" required>
-                            <option value="">Choose a service</option>
-                            <option>Bridal & Party Makeup</option>
-                            <option>Haircut & Styling</option>
-                            <option>Manicure & Pedicure</option>
-                            <option>Facial Treatment</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="date">Preferred Date</label>
-                        <input type="date" id="date" required>
-                    </div>
-
-                    <div class="form-group">
+                    <div class="form-group full-width">
                         <label for="time">Preferred Time</label>
                         <input type="time" id="time" required>
                     </div>
 
                     <button type="submit" class="appointment-btn">
-                        Book Appointment
+                        Book Appointment <i class="fa-solid fa-chevron-right"></i>
                     </button>
 
                 </form>
-
             </div>
 
         </div>
-
     </section>
 
     <!-- FOOTER SECTION -->
-
     <footer class="footer">
 
         <div class="footer-container">
 
             <!-- BRAND -->
-
-            <div class="footer-box">
-
-                <img src="./images/logo.webp" alt="Blush & Bloom Logo">
-
-                <h2>Blush & Bloom</h2>
-
-                <p>
-                    Where Beauty Blooms. We provide professional beauty
-                    services with care, elegance and passion.
-                </p>
-
+            <div class="footer-brand">
+                <img src="./images/logo.webp" alt="Blush & Bloom Salon Logo">
+                <p>Where Beauty Meets Elegance.</p>
             </div>
-
 
             <!-- QUICK LINKS -->
-
-            <div class="footer-box">
-
+            <div class="footer-links">
                 <h3>Quick Links</h3>
-
-                <div class="footer-links">
-
-                    <a href="#home">Home</a>
-                    <a href="#services">Services</a>
-                    <a href="#about">About Us</a>
-                    <a href="#gallery">Gallery</a>
-                    <a href="#contact">Contact</a>
-
-                </div>
-
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
             </div>
 
+            <!-- NEWSLETTER -->
+            <div class="footer-newsletter">
+                <h3>Subscribe to Our Newsletter</h3>
+                <p>Get the latest salon updates and offers.</p>
 
-            <!-- OUR SERVICES -->
-
-            <div class="footer-box">
-
-                <h3>Our Services</h3>
-
-                <div class="footer-links">
-
-                    <a href="#services">Bridal Makeup</a>
-                    <a href="#services">Hair Styling</a>
-                    <a href="#services">Manicure</a>
-                    <a href="#services">Pedicure</a>
-                    <a href="#services">Facial Treatment</a>
-
-                </div>
-
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
             </div>
 
-
-            <!-- CONTACT -->
-
-            <div class="footer-box">
-
-                <h3>Contact Us</h3>
-
-                <p>
-                    <i class="fa-solid fa-location-dot"></i>
-                    Bahawalpur, Pakistan
-                </p>
-
-                <p>
-                    <i class="fa-solid fa-phone"></i>
-                    +92 300 1234567
-                </p>
-
-                <p>
-                    <i class="fa-solid fa-envelope"></i>
-                    blushandbloom@gmail.com
-                </p>
-
-                <div class="social-links">
-
-                    <a href="https://www.instagram.com/" target="_blank">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-
-                    <a href="https://www.facebook.com/" target="_blank">
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
-
-
-
-                </div>
-
+            <!-- SOCIAL ICONS -->
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
             </div>
 
         </div>
 
-
-        <!-- COPYRIGHT -->
-
+        <!-- BOTTOM FOOTER -->
         <div class="footer-bottom">
 
-            <p>© 2026 Blush & Bloom Salon. All Rights Reserved.</p>
+            <p>© 2026 Blush & Bloom. All Rights Reserved.</p>
+
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#contact">Contact</a>
+            </div>
 
         </div>
 
@@ -553,6 +652,7 @@
     </a>
 
     <script src="./script.js"></script>
+    <script src="./home product.js"></script>
 
 </body>
 

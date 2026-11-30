@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blush & Bloom | Admin Panel</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="admin-logo">
+            <img src="./images/logo.webp" alt="Blush & Bloom Logo">
+            <h2>Blush & Bloom</h2>
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <nav class="admin-nav">
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="#products">
+                <i class="fa-solid fa-box"></i>
+                Products
+            </a>
+            <a href="shop.html">
+                <i class="fa-solid fa-store"></i>
+                Shop
+            </a>
+
+            <a href="#orders">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Orders
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-calendar-check"></i>
+                Bookings
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-users"></i>
+                Customers
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-bell"></i>
+                Notifications
+            </a>
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Back to Website
+            </a>
+
+            <a href="#whatsapp-settings">
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp Settings
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="admin-header">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your salon admin panel</p>
+            </div>
+
+            <div class="admin-profile">
+                <i class="fa-solid fa-user-circle"></i>
+                <span>Admin</span>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD CARDS -->
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <h3>Total Orders</h3>
+                <h2 id="total-orders">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <i class="fa-solid fa-box"></i>
+                <h3>Total Products</h3>
+                <h2 id="total-products">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h3>Total Bookings</h3>
+                <h2 id="total-bookings">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <i class="fa-solid fa-users"></i>
+                <h3>Total Customers</h3>
+                <h2 id="total-customers">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- MANAGE PRODUCTS -->
+
+        <section class="admin-section" id="products">
+
+            <div class="section-header">
+                <h2>Manage Products</h2>
+            </div>
+
+            <div class="product-form">
+
+                <!-- PRODUCT NAME -->
+
+                <input type="text" id="product-name" placeholder="Product Name" required>
+
+
+                <!-- PRODUCT PRICE -->
+
+                <input type="number" id="product-price" placeholder="Product Price (PKR)" min="1" required>
+
+
+                <!-- PRODUCT CATEGORY -->
+
+                <select id="product-category" required>
+
+                    <option value="">Select Product Category</option>
+
+                    <option value="beauty">
+                        Makeup
+                    </option>
+
+                    <option value="skin-care">
+                        Skincare
+                    </option>
+
+                    <option value="fragrances">
+                        Fragrances
+                    </option>
+
+                </select>
+
+                <!-- PRODUCT DESCRIPTION -->
+
+                <textarea id="product-description" placeholder="Write product description..." rows="4" required>
+</textarea>
+
+
+                <!-- PRODUCT IMAGE -->
+
+                <label for="product-image" class="image-upload">
+
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                    Choose Product Image
+
+                </label>
+
+                <input type="file" id="product-image" accept="image/*" hidden>
+
+                <p id="image-name">No image selected</p>
+
+
+                <!-- SAVE BUTTON -->
+
+                <button type="button" id="save-product">
+                    Save Product
+                </button>
+
+            </div>
+
+
+            <div id="product-message" class="product-message"></div>
+
+
+            <!-- PRODUCT LIST -->
+
+            <div class="product-list" id="product-list">
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDERS MANAGEMENT -->
+
+        <section class="recent-orders" id="orders">
+
+            <div class="section-header">
+                <h2>Manage Orders</h2>
+            </div>
+
+            <div class="orders-table">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="orders-list">
+
+                        <tr>
+                            <td colspan="6">No orders yet</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ORDERS SECTION -->
+        <section class="admin-section" id="orders">
+            <!-- Tumhara existing orders HTML -->
+        </section>
+
+
+        <!-- WHATSAPP SETTINGS -->
+        <section class="admin-section" id="whatsapp-settings">
+
+            <h2>WhatsApp Settings</h2>
+
+            <p>Manage your salon WhatsApp number.</p>
+
+            <input type="tel" id="whatsapp-number" placeholder="923001234567">
+
+            <button id="save-whatsapp">
+                Save Number
+            </button>
+
+            <button id="test-whatsapp">
+                Test WhatsApp
+            </button>
+
+            <p id="whatsapp-message"></p>
+
+        </section>
+
+    </main>
+
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="./admin.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,735 @@
+
+/* =========================================
+   BLUSH & BLOOM SALON - ADMIN PANEL CSS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf7;
+    color: #633B2C;
+    display: flex;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #F3D5D2;
+    padding: 30px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #C47E83 #FFF8F5;
+    z-index: 1000;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #C47E83;
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #FFF8F5;
+}
+
+
+/* ADMIN LOGO */
+
+.admin-logo {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.admin-logo img {
+    width: 70px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.admin-logo h2 {
+    font-size: 20px;
+    color: #633B2C;
+    margin-bottom: 8px;
+}
+
+.admin-logo p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #9B6655;
+}
+
+
+/* NAVIGATION */
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 15px;
+    color: #633B2C;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    background: #fffaf7;
+    color: #9B6655;
+}
+
+.admin-nav i {
+    width: 18px;
+    font-size: 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    padding: 35px;
+    min-height: 100vh;
+}
+
+
+/* HEADER */
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.admin-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.admin-header p {
+    font-size: 13px;
+    color: #9B8177;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-profile i {
+    font-size: 30px;
+}
+
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    padding: 25px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(90, 50, 50, 0.06);
+    transition: 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card i {
+    font-size: 23px;
+    color: #B78372;
+    margin-bottom: 18px;
+}
+
+.dashboard-card h3 {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.dashboard-card h2 {
+    font-size: 25px;
+}
+
+
+/* =========================================
+   ADMIN SECTIONS
+========================================= */
+
+.admin-section {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(90, 50, 50, 0.06);
+}
+
+.admin-section h2 {
+    font-size: 23px;
+    color: #633B2C;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   RECENT ORDERS / ORDERS TABLE
+========================================= */
+
+.recent-orders {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(90, 50, 50, 0.06);
+    overflow-x: auto;
+}
+
+.recent-orders h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th,
+td {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid #f0e5df;
+    font-size: 13px;
+}
+
+th {
+    background: #fff4f0;
+    color: #633B2C;
+}
+
+td {
+    color: #8b756c;
+    text-align: center;
+}
+
+td select {
+    padding: 8px 10px;
+    border: 1px solid #e5c8bd;
+    border-radius: 7px;
+    color: #633B2C;
+    background: #fffaf7;
+    outline: none;
+}
+
+
+/* =========================================
+   PRODUCT FORM
+========================================= */
+
+.product-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.product-form input,
+.product-form select {
+    padding: 12px;
+    border: 1px solid #e5c8bd;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: #633B2C;
+    font-size: 13px;
+}
+
+.product-form input:focus,
+.product-form select:focus {
+    border-color: #C47E83;
+    box-shadow: 0 0 0 3px rgba(196, 126, 131, 0.10);
+}
+
+.add-product-btn,
+#save-product {
+    background: #633B2C;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.add-product-btn:hover,
+#save-product:hover {
+    background: #C47E83;
+}
+
+
+/* IMAGE UPLOAD */
+
+.image-upload {
+    background: #633B2C;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.image-upload:hover {
+    background: #9B6655;
+}
+
+#image-name {
+    color: #9B6655;
+    font-size: 13px;
+    align-self: center;
+}
+
+
+/* =========================================
+   PRODUCT LIST
+========================================= */
+
+.product-list,
+#product-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+    align-items: start;
+}
+
+.admin-product-card {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(99, 59, 44, 0.08);
+    overflow: hidden;
+    min-width: 0;
+    transition: 0.3s ease;
+}
+
+.admin-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(99, 59, 44, 0.12);
+}
+
+.admin-product-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 13px;
+}
+
+.admin-product-card h3 {
+    font-size: 18px;
+    color: #633B2C;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+.admin-product-card p {
+    color: #987D73;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   EDIT & DELETE BUTTONS
+========================================= */
+
+#product-list .admin-product-card button.edit-btn,
+#product-list .admin-product-card button.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    margin: 12px 8px 5px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(99, 59, 44, 0.08);
+}
+
+#product-list .admin-product-card button.edit-btn {
+    background: #C47E83;
+    color: white;
+}
+
+#product-list .admin-product-card button.edit-btn:hover {
+    background: #633B2C;
+    transform: translateY(-2px);
+}
+
+#product-list .admin-product-card button.delete-btn {
+    background: #F5E3DF;
+    color: #633B2C;
+}
+
+#product-list .admin-product-card button.delete-btn:hover {
+    background: #633B2C;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   PRODUCT MESSAGE
+========================================= */
+
+.product-message {
+    display: none;
+    width: fit-content;
+    padding: 12px 18px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.product-message.success {
+    display: block;
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.product-message.error {
+    display: block;
+    background: #fff0ed;
+    color: #a34435;
+}
+
+
+/* =========================================
+   WHATSAPP SETTINGS
+========================================= */
+
+#whatsapp-settings {
+    background: #FFF8F5;
+    padding: 30px;
+    border: 1px solid #F0DCD6;
+    border-radius: 18px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(99, 59, 44, 0.07);
+}
+
+#whatsapp-settings h2 {
+    color: #633B2C;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+#whatsapp-settings p {
+    color: #987D73;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+#whatsapp-settings #whatsapp-number {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    padding: 13px 15px;
+    margin: 15px 0;
+    border: 1px solid #E8CFCB;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #633B2C;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+#whatsapp-settings #whatsapp-number:focus {
+    border-color: #C47E83;
+    box-shadow: 0 0 0 3px rgba(196, 126, 131, 0.12);
+}
+
+#whatsapp-settings #save-whatsapp,
+#whatsapp-settings #test-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    margin: 5px 10px 5px 0;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#whatsapp-settings #save-whatsapp {
+    background: #633B2C;
+    color: white;
+}
+
+#whatsapp-settings #save-whatsapp:hover {
+    background: #C47E83;
+    transform: translateY(-2px);
+}
+
+#whatsapp-settings #test-whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+#whatsapp-settings #test-whatsapp:hover {
+    background: #1DA851;
+    transform: translateY(-2px);
+}
+
+#whatsapp-settings #whatsapp-message {
+    margin-top: 15px;
+    font-size: 13px;
+}
+#product-description {
+    width: 100%;
+    min-height: 110px;
+    padding: 14px;
+    border: 1px solid #E8C9BE;
+    border-radius: 10px;
+    background: #FFF8F5;
+    color: #633B2C;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+}
+
+#product-description:focus {
+    border-color: #C47E83;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET 768px
+========================================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 190px;
+        padding: 25px 12px;
+    }
+
+    .main-content {
+        width: calc(100% - 190px);
+        margin-left: 190px;
+        padding: 25px 15px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-list,
+    #product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .admin-product-card img {
+        height: 145px;
+    }
+
+    .admin-header h1 {
+        font-size: 23px;
+    }
+
+    #whatsapp-settings {
+        padding: 22px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE 480px
+========================================= */
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .admin-logo h2,
+    .admin-logo p {
+        display: none;
+    }
+
+    .admin-logo img {
+        width: 45px;
+        height: 50px;
+    }
+
+    .admin-nav a {
+        font-size: 0;
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .admin-nav i {
+        font-size: 18px;
+    }
+
+    .main-content {
+        width: calc(100% - 65px);
+        margin-left: 65px;
+        padding: 20px 12px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .dashboard-card {
+        padding: 18px 12px;
+    }
+
+    .dashboard-card h3 {
+        font-size: 11px;
+    }
+
+    .dashboard-card h2 {
+        font-size: 20px;
+    }
+
+    .admin-header h1 {
+        font-size: 19px;
+    }
+
+    .admin-header p {
+        font-size: 10px;
+    }
+
+    .admin-profile span {
+        display: none;
+    }
+
+    .recent-orders {
+        padding: 15px;
+    }
+
+    .product-list,
+    #product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .admin-product-card {
+        padding: 9px;
+    }
+
+    .admin-product-card img {
+        height: 115px;
+    }
+
+    .admin-product-card h3 {
+        font-size: 14px;
+    }
+
+    .admin-product-card p {
+        font-size: 12px;
+    }
+
+    #product-list .admin-product-card button.edit-btn,
+    #product-list .admin-product-card button.delete-btn {
+        padding: 8px 9px;
+        margin: 8px 3px 4px 0;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .product-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .product-form input,
+    .product-form select {
+        width: 100%;
+    }
+
+    #whatsapp-settings {
+        padding: 18px 13px;
+    }
+
+    #whatsapp-settings h2 {
+        font-size: 19px;
+    }
+
+    #whatsapp-settings #whatsapp-number {
+        max-width: 100%;
+    }
+
+    #whatsapp-settings #save-whatsapp,
+    #whatsapp-settings #test-whatsapp {
+        width: 100%;
+        margin: 6px 0;
+    }
+
+}

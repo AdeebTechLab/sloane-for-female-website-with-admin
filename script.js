@@ -35,7 +35,7 @@ const galleryImages = [
 
     // MIXED GALLERY IMAGES
 
-    { category: "makeup", title: "Bridal Makeup", image: "./images/bridal1.webp" },
+    { category: "makeup", title: "Bridal Makeup", image: "bridal.webp" },
     { category: "hair", title: "Hair Styling", image: "./images/hair1.webp" },
     { category: "facial", title: "Facial Treatment", image: "./images/facial1.webp" },
     { category: "nails", title: "Nail Art", image: "./images/nail1.webp" },
@@ -179,3 +179,57 @@ bookingForm.addEventListener("submit", function (event) {
     bookingForm.reset();
 
 });
+
+
+// SHOP PRODUCTS
+// SHOP PRODUCTS
+
+const shopProducts = [
+
+    {
+        name: "Glow Face Serum",
+        description: "A nourishing face serum that helps hydrate your skin and gives it a fresh, healthy-looking glow.",
+        price: 1200,
+        image: "./images/serum.jpg"
+    },
+
+    {
+        name: "Hydrating Face Cream",
+        description: "A moisturizing face cream designed to keep your skin soft, smooth and hydrated throughout the day.",
+        price: 1500,
+        image: "./images/cream.jpg"
+    },
+
+    {
+        name: "Nourishing Hair Oil",
+        description: "A nourishing hair oil that helps care for dry hair and keeps it feeling soft and manageable.",
+        price: 1000,
+        image: "./images/oil.jpg"
+    },
+
+    {
+        name: "Gentle Face Wash",
+        description: "A gentle daily cleanser that removes dirt and impurities while leaving your skin feeling fresh.",
+        price: 850,
+        image: "./images/facewash.jpg"
+    }
+
+];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
