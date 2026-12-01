@@ -1,18 +1,11 @@
 
 /* =====================================================
-   BLUSH & BLOOM SALON - PRODUCT JAVASCRIPT
-
-   1. Home Page Automatic Image Slider
-   2. Beauty Products API
-   3. Admin Panel Products
-   4. Search Products
-   5. Category Filters
-   6. Add To Cart
+   BLUSH & BLOOM SALON - HOME PRODUCT JAVASCRIPT
 ===================================================== */
 
 
 /* =====================================================
-   HOME PAGE - AUTOMATIC IMAGE SLIDER
+   1. HOME PAGE IMAGE SLIDER
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -23,164 +16,119 @@ document.addEventListener("DOMContentLoaded", function () {
     const nextBtn = document.getElementById("shop-next");
     const slider = document.getElementById("shop-slider");
 
-    if (!track || !dotsBox) return;
+    if (track && dotsBox) {
 
-    const slides = [
+        const slides = [
+            {
+                src: "./images/home-beauty-1.webp",
+                alt: "Luxury makeup and foundation collection"
+            },
+            {
+                src: "./images/home-beauty-2.webp",
+                alt: "Pink skincare and glow collection"
+            },
+            {
+                src: "./images/home-beauty-3.webp",
+                alt: "Elegant rose fragrance bottle"
+            }
+        ];
 
-        {
-            src: "./images/home-beauty-1.webp",
-            alt: "Luxury makeup and foundation collection"
-        },
+        let currentIndex = 0;
+        let autoPlayId = null;
 
-        {
-            src: "./images/home-beauty-2.webp",
-            alt: "Pink skincare and glow collection"
-        },
+        track.innerHTML = slides.map(function (slide, index) {
+            return `
+                <div class="shop-slide">
+                    <img
+                        src="${slide.src}"
+                        alt="${slide.alt}"
+                        loading="${index === 0 ? "eager" : "lazy"}"
+                        decoding="async"
+                    >
+                </div>
+            `;
+        }).join("");
 
-        {
-            src: "./images/home-beauty-3.webp",
-            alt: "Elegant rose fragrance bottle"
+        dotsBox.innerHTML = slides.map(function (_, index) {
+            return `
+                <button
+                    class="shop-dot ${index === 0 ? "active" : ""}"
+                    type="button"
+                    aria-label="Show image ${index + 1}">
+                </button>
+            `;
+        }).join("");
+
+        function showSlide(index) {
+
+            currentIndex = (index + slides.length) % slides.length;
+
+            track.style.transform =
+                `translateX(-${currentIndex * 100}%)`;
+
+            dotsBox.querySelectorAll(".shop-dot").forEach(
+                function (dot, dotIndex) {
+                    dot.classList.toggle(
+                        "active",
+                        dotIndex === currentIndex
+                    );
+                }
+            );
         }
 
-    ];
-
-    let currentIndex = 0;
-    let autoPlayId = null;
-
-
-    function showSlide(index) {
-
-        currentIndex = (index + slides.length) % slides.length;
-
-        track.style.transform =
-            `translateX(-${currentIndex * 100}%)`;
-
-        dotsBox.querySelectorAll(".shop-dot").forEach(function (dot, dotIndex) {
-
-            dot.classList.toggle("active", dotIndex === currentIndex);
-
-        });
-
-    }
-
-
-    function stopAutoPlay() {
-
-        if (autoPlayId) {
+        function stopAutoPlay() {
             clearInterval(autoPlayId);
         }
 
-        autoPlayId = null;
+        function startAutoPlay() {
+            stopAutoPlay();
 
+            autoPlayId = setInterval(function () {
+                showSlide(currentIndex + 1);
+            }, 2200);
+        }
+
+        dotsBox.querySelectorAll(".shop-dot").forEach(
+            function (dot, index) {
+                dot.addEventListener("click", function () {
+                    showSlide(index);
+                    startAutoPlay();
+                });
+            }
+        );
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+                showSlide(currentIndex - 1);
+                startAutoPlay();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+                showSlide(currentIndex + 1);
+                startAutoPlay();
+            });
+        }
+
+        if (slider) {
+            slider.addEventListener("mouseenter", stopAutoPlay);
+            slider.addEventListener("mouseleave", startAutoPlay);
+            slider.addEventListener("focusin", stopAutoPlay);
+            slider.addEventListener("focusout", startAutoPlay);
+        }
+
+        showSlide(0);
+        startAutoPlay();
     }
 
 
-    function startAutoPlay() {
-
-        stopAutoPlay();
-
-        autoPlayId = setInterval(function () {
-
-            showSlide(currentIndex + 1);
-
-        }, 2200);
-
-    }
-
-
-    track.innerHTML = slides.map(function (slide, index) {
-
-        return `
-            <div class="shop-slide">
-
-                <img
-                    src="${slide.src}"
-                    alt="${slide.alt}"
-                    ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}
-                >
-
-            </div>
-        `;
-
-    }).join("");
-
-
-    dotsBox.innerHTML = slides.map(function (_, index) {
-
-        return `
-            <button
-                class="shop-dot ${index === 0 ? "active" : ""}"
-                type="button"
-                aria-label="Show image ${index + 1}">
-            </button>
-        `;
-
-    }).join("");
-
-
-    dotsBox.querySelectorAll(".shop-dot").forEach(function (dot, index) {
-
-        dot.addEventListener("click", function () {
-
-            showSlide(index);
-            startAutoPlay();
-
-        });
-
-    });
-
-
-    if (prevBtn) {
-
-        prevBtn.addEventListener("click", function () {
-
-            showSlide(currentIndex - 1);
-            startAutoPlay();
-
-        });
-
-    }
-
-
-    if (nextBtn) {
-
-        nextBtn.addEventListener("click", function () {
-
-            showSlide(currentIndex + 1);
-            startAutoPlay();
-
-        });
-
-    }
-
-
-    if (slider) {
-
-        slider.addEventListener("mouseenter", stopAutoPlay);
-        slider.addEventListener("mouseleave", startAutoPlay);
-        slider.addEventListener("focusin", stopAutoPlay);
-        slider.addEventListener("focusout", startAutoPlay);
-
-    }
-
-
-    showSlide(0);
-    startAutoPlay();
-
-});
-
-
-
-/* =====================================================
-   SHOP PAGE - BEAUTY PRODUCTS
-===================================================== */
-
-document.addEventListener("DOMContentLoaded", function () {
+    /* =====================================================
+       2. SHOP PAGE
+    ===================================================== */
 
     const API_URL = "https://dummyjson.com/products?limit=0";
-
     const PKR_RATE = 280;
-
 
     const grid = document.getElementById("products-grid");
     const status = document.getElementById("product-status");
@@ -188,152 +136,120 @@ document.addEventListener("DOMContentLoaded", function () {
     const filterBox = document.getElementById("category-filters");
     const cartCount = document.getElementById("cart-count");
 
-
-    // Stop if shop elements are not available
-
     if (!grid || !status || !searchInput || !filterBox) return;
-
 
     let allProducts = [];
     let activeCategory = "all";
     let searchTerm = "";
 
 
-
-    /* ================= CART ================= */
-
+    /* =====================================================
+       3. CART
+    ===================================================== */
 
     function getCart() {
-
         try {
-
             return JSON.parse(
                 localStorage.getItem("blushBloomCart")
             ) || [];
-
         } catch (error) {
-
+            console.error("Cart error:", error);
             return [];
-
         }
-
     }
-
 
     function updateCartCount() {
 
         const cart = getCart();
 
         const count = cart.reduce(function (total, item) {
-
             return total + (Number(item.quantity) || 0);
-
         }, 0);
 
         if (cartCount) {
             cartCount.textContent = count;
         }
-
     }
 
 
-
-    /* ================= HELPER FUNCTIONS ================= */
-
+    /* =====================================================
+       4. HELPER FUNCTIONS
+    ===================================================== */
 
     function escapeHTML(value = "") {
 
         return String(value).replace(/[&<>"']/g, function (char) {
-
             return {
-
                 "&": "&amp;",
                 "<": "&lt;",
                 ">": "&gt;",
                 '"': "&quot;",
                 "'": "&#39;"
-
             }[char];
-
         });
-
     }
 
-
     function formatPKR(price) {
-
         return "Rs. " + Math.round(
             Number(price || 0)
         ).toLocaleString("en-PK");
-
     }
-
 
     function getCategoryLabel(category) {
 
         const labels = {
-
             beauty: "Makeup & Beauty",
             "skin-care": "Skin Care",
             fragrances: "Fragrance"
-
         };
 
         return labels[category] || "Beauty";
-
     }
 
 
+    /* =====================================================
+       5. FIREBASE ADMIN PRODUCTS
+    ===================================================== */
 
-    /* ================= LOAD ADMIN PRODUCTS ================= */
-
-
-    function getAdminProducts() {
+    async function getAdminProducts() {
 
         try {
 
-            const savedProducts = JSON.parse(
-                localStorage.getItem("salonProducts")
-            ) || [];
+            if (typeof db === "undefined") {
+                throw new Error("Firebase database is not initialized.");
+            }
 
-            return savedProducts.map(function (product, index) {
+            const snapshot = await db
+                .collection("products")
+                .get();
+
+            return snapshot.docs.map(function (doc) {
+
+                const product = doc.data();
 
                 return {
-
-                    cartId: "admin-" + (product.id || index),
-
-                    id: product.id || index,
-
+                    cartId: "admin-" + doc.id,
+                    id: doc.id,
                     title: product.name || "Beauty Product",
-
                     description: product.description || "No description available.",
-
                     category: product.category || "beauty",
-
                     price: Number(product.price) || 0,
-
                     image: product.image || "",
-
                     isAdminProduct: true
-
                 };
-
             });
 
         } catch (error) {
 
-            console.error("Admin products:", error);
-
+            console.error("Firebase products error:", error);
             return [];
-
         }
-
     }
 
 
-
-    /* ================= DISPLAY PRODUCTS ================= */
-
+    /* =====================================================
+       6. DISPLAY PRODUCTS
+    ===================================================== */
 
     function displayProducts() {
 
@@ -343,47 +259,37 @@ document.addEventListener("DOMContentLoaded", function () {
                 activeCategory === "all" ||
                 product.category === activeCategory;
 
-
             const searchableText = `
-
                 ${product.title || ""}
-
                 ${product.description || ""}
-
                 ${product.brand || ""}
-
             `.toLowerCase();
 
-
-            const searchMatch = searchableText.includes(searchTerm);
+            const searchMatch =
+                searchableText.includes(searchTerm);
 
             return categoryMatch && searchMatch;
-
         });
 
+        if (filteredProducts.length === 0) {
+
+            status.textContent = allProducts.length === 0
+                ? "No products available right now."
+                : "0 products found";
+
+            grid.innerHTML = `
+                <div class="empty-message">
+                    No products found. Try another search or category.
+                </div>
+            `;
+
+            return;
+        }
 
         status.textContent =
             filteredProducts.length + " products found";
 
-
-        if (filteredProducts.length === 0) {
-
-            grid.innerHTML = `
-
-                <div class="empty-message">
-
-                    No products found. Try another search or category.
-
-                </div>
-
-            `;
-
-            return;
-
-        }
-
-
-        grid.innerHTML = filteredProducts.map(function (product) {
+        grid.innerHTML = filteredProducts.map(function (product, index) {
 
             const image =
                 product.image ||
@@ -391,39 +297,28 @@ document.addEventListener("DOMContentLoaded", function () {
                 product.thumbnail ||
                 "";
 
-
             const title = escapeHTML(
                 product.title || "Beauty Product"
             );
-
 
             const description = escapeHTML(
                 product.description ||
                 "A lovely addition to your everyday beauty routine."
             );
 
-
             const category = escapeHTML(
                 getCategoryLabel(product.category)
             );
 
-
             const imageURL = escapeHTML(image);
-
-
-            // Admin prices are already in PKR.
-            // API prices are converted from USD to PKR.
 
             const finalPrice = product.isAdminProduct
                 ? product.price
                 : product.price * PKR_RATE;
 
-
             const price = formatPKR(finalPrice);
 
-
             return `
-
                 <article class="product-card">
 
                     <div class="product-image">
@@ -431,43 +326,27 @@ document.addEventListener("DOMContentLoaded", function () {
                         <img
                             src="${imageURL}"
                             alt="${title}"
-                            loading="lazy"
+                            loading="${index < 8 ? "eager" : "lazy"}"
+                            decoding="async"
                         >
 
                     </div>
 
-
                     <div class="product-info">
 
                         <span class="product-category">
-
                             ${category}
-
                         </span>
 
+                        <h3>${title}</h3>
 
-                        <h3>
-
-                            ${title}
-
-                        </h3>
-
-
-                        <p>
-
-                            ${description}
-
-                        </p>
-
+                        <p>${description}</p>
 
                         <div class="product-bottom">
 
                             <span class="product-price">
-
                                 ${price}
-
                             </span>
-
 
                             <button
                                 class="add-cart-btn"
@@ -475,7 +354,6 @@ document.addEventListener("DOMContentLoaded", function () {
                                 data-product-id="${escapeHTML(product.cartId)}">
 
                                 <i class="fa-solid fa-bag-shopping"></i>
-
                                 Add to Cart
 
                             </button>
@@ -485,51 +363,38 @@ document.addEventListener("DOMContentLoaded", function () {
                     </div>
 
                 </article>
-
             `;
-
         }).join("");
-
     }
 
 
-
-    /* ================= ADD TO CART ================= */
-
+    /* =====================================================
+       7. ADD TO CART
+    ===================================================== */
 
     function addToCart(productId) {
 
         const product = allProducts.find(function (item) {
-
             return String(item.cartId) === String(productId);
-
         });
-
 
         if (!product) return;
 
-
         const cart = getCart();
 
-
         const existingProduct = cart.find(function (item) {
-
             return String(item.id) === String(product.cartId);
-
         });
-
 
         const finalPrice = product.isAdminProduct
             ? product.price
             : Math.round(Number(product.price || 0) * PKR_RATE);
-
 
         const image =
             product.image ||
             (product.images && product.images[0]) ||
             product.thumbnail ||
             "";
-
 
         if (existingProduct) {
 
@@ -539,21 +404,13 @@ document.addEventListener("DOMContentLoaded", function () {
         } else {
 
             cart.push({
-
                 id: product.cartId,
-
                 title: product.title,
-
                 price: finalPrice,
-
                 image: image,
-
                 quantity: 1
-
             });
-
         }
-
 
         try {
 
@@ -565,19 +422,14 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (error) {
 
             alert("Unable to add product. Browser storage may be full.");
-
             return;
-
         }
 
-
         updateCartCount();
-
 
         const button = grid.querySelector(
             `[data-product-id="${CSS.escape(String(productId))}"]`
         );
-
 
         if (button) {
 
@@ -588,23 +440,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
             button.disabled = true;
 
-
             setTimeout(function () {
-
                 button.innerHTML = originalText;
-
                 button.disabled = false;
-
             }, 1000);
-
         }
-
     }
 
 
-
-    /* ================= CATEGORY FILTER ================= */
-
+    /* =====================================================
+       8. CATEGORY FILTER
+    ===================================================== */
 
     filterBox.addEventListener("click", function (event) {
 
@@ -612,166 +458,132 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!button) return;
 
-
-        filterBox.querySelectorAll(".category-btn").forEach(function (item) {
-
-            item.classList.toggle(
-                "active",
-                item === button
-            );
-
-        });
-
+        filterBox.querySelectorAll(".category-btn").forEach(
+            function (item) {
+                item.classList.toggle("active", item === button);
+            }
+        );
 
         activeCategory = button.dataset.category || "all";
 
         displayProducts();
-
     });
 
 
-
-    /* ================= SEARCH PRODUCTS ================= */
-
+    /* =====================================================
+       9. SEARCH PRODUCTS
+    ===================================================== */
 
     searchInput.addEventListener("input", function () {
 
         searchTerm = searchInput.value.trim().toLowerCase();
 
         displayProducts();
-
     });
 
 
-
-    /* ================= CART BUTTON EVENT ================= */
-
+    /* =====================================================
+       10. CART BUTTON EVENT
+    ===================================================== */
 
     grid.addEventListener("click", function (event) {
 
         const button = event.target.closest(".add-cart-btn");
 
         if (button) {
-
             addToCart(button.dataset.productId);
-
         }
-
     });
 
 
+    /* =====================================================
+       11. API PRODUCTS
+    ===================================================== */
 
-    /* ================= FETCH API PRODUCTS ================= */
-
-
-    async function fetchProducts() {
-
-        status.textContent = "Loading beauty products...";
-
-
-        // Load admin products first.
-        // They will still appear if the API is unavailable.
-
-        const adminProducts = getAdminProducts();
-
+    async function fetchAPIProducts() {
 
         try {
 
             const response = await fetch(API_URL);
 
             if (!response.ok) {
-
-                throw new Error("API request failed");
-
+                throw new Error("API request failed: " + response.status);
             }
 
-
             const data = await response.json();
-
 
             const apiProducts = Array.isArray(data.products)
                 ? data.products
                 : [];
 
-
             const beautyProducts = apiProducts.filter(function (product) {
 
                 return [
-
                     "beauty",
                     "skin-care",
                     "fragrances"
-
                 ].includes(
                     String(product.category || "").toLowerCase()
                 );
-
             });
 
-
-            // Give API products unique cart IDs
-
-            const formattedAPIProducts = beautyProducts.map(function (product) {
+            return beautyProducts.map(function (product) {
 
                 return {
-
                     ...product,
-
                     cartId: "api-" + product.id,
-
                     isAdminProduct: false
-
                 };
-
             });
-
-
-            // Combine API products and Admin products
-
-            allProducts = [
-                ...formattedAPIProducts,
-                ...adminProducts
-            ];
-
-
-            displayProducts();
-
 
         } catch (error) {
 
-            console.error("Shop products:", error);
-
-
-            // Show admin products even if API fails
-
-            allProducts = adminProducts;
-
-            if (adminProducts.length > 0) {
-
-                displayProducts();
-
-                status.textContent =
-                    "Showing your salon products. Online products are unavailable.";
-
-            } else {
-
-                status.textContent =
-                    "Products could not be loaded. Please check your internet connection.";
-
-                status.classList.add("api-error");
-
-                grid.innerHTML = "";
-
-            }
-
+            console.error("API products error:", error);
+            return [];
         }
-
     }
 
 
+    /* =====================================================
+       12. LOAD PRODUCTS
+    ===================================================== */
 
-    /* ================= INITIALIZE ================= */
+    async function fetchProducts() {
 
+        status.textContent = "";
+
+        try {
+
+            // Firebase products first
+            const adminProducts = await getAdminProducts();
+
+            allProducts = adminProducts;
+
+            displayProducts();
+
+            // API products load in background
+            fetchAPIProducts().then(function (apiProducts) {
+
+                allProducts = [
+                    ...apiProducts,
+                    ...adminProducts
+                ];
+
+                displayProducts();
+
+            });
+
+        } catch (error) {
+
+            console.error("Products loading error:", error);
+            status.textContent = "Unable to load products.";
+        }
+    }
+
+
+    /* =====================================================
+       13. INITIALIZE
+    ===================================================== */
 
     updateCartCount();
 

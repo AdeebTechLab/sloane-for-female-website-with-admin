@@ -1,13 +1,10 @@
 
 /* =========================================
    BLUSH & BLOOM SALON - ADMIN PANEL
-   Products + Description + Orders + WhatsApp
 ========================================= */
 
 
-/* =========================================
-   DOM ELEMENTS
-========================================= */
+/* DOM ELEMENTS */
 
 const totalOrders = document.getElementById("total-orders");
 const totalProducts = document.getElementById("total-products");
@@ -21,32 +18,33 @@ const productDescription = document.getElementById("product-description");
 const productImage = document.getElementById("product-image");
 
 const imageName = document.getElementById("image-name");
+const imagePreview = document.getElementById("image-preview");
+
 const saveProductBtn = document.getElementById("save-product");
 const productMessage = document.getElementById("product-message");
 const productList = document.getElementById("product-list");
 
 const ordersList = document.getElementById("orders-list");
 
-// WHATSAPP ELEMENTS
 const whatsappNumber = document.getElementById("whatsapp-number");
 const saveWhatsappBtn = document.getElementById("save-whatsapp");
 const testWhatsappBtn = document.getElementById("test-whatsapp");
 const whatsappMessage = document.getElementById("whatsapp-message");
 
 
-/* =========================================
-   LOCAL STORAGE
-========================================= */
+/* VARIABLES */
 
-let products = JSON.parse(localStorage.getItem("salonProducts")) || [];
-let orders = JSON.parse(localStorage.getItem("salonOrders")) || [];
+let products = [];
 
-let editIndex = -1;
+let orders = JSON.parse(
+    localStorage.getItem("salonOrders") || "[]"
+);
+
+let editIndex = null;
+let previewURL = null;
 
 
-/* =========================================
-   MESSAGE
-========================================= */
+/* MESSAGE */
 
 function showMessage(message, color = "green") {
 
@@ -58,9 +56,7 @@ function showMessage(message, color = "green") {
 }
 
 
-/* =========================================
-   DASHBOARD
-========================================= */
+/* DASHBOARD */
 
 function updateDashboard() {
 
@@ -93,18 +89,37 @@ function updateDashboard() {
 }
 
 
-/* =========================================
-   IMAGE FILE NAME
-========================================= */
+/* IMAGE PREVIEW */
 
 if (productImage) {
 
-    productImage.addEventListener("change", function () {
+    productImage.addEventListener("change", function() {
+
+        const file = this.files[0];
 
         if (imageName) {
 
             imageName.textContent =
-                this.files[0]?.name || "No image selected";
+                file ? file.name : "No image selected";
+
+        }
+
+        if (previewURL) {
+            URL.revokeObjectURL(previewURL);
+            previewURL = null;
+        }
+
+        if (file && imagePreview) {
+
+            previewURL = URL.createObjectURL(file);
+
+            imagePreview.src = previewURL;
+            imagePreview.style.display = "block";
+
+        } else if (imagePreview) {
+
+            imagePreview.src = "";
+            imagePreview.style.display = "none";
 
         }
 
@@ -113,13 +128,42 @@ if (productImage) {
 }
 
 
-/* =========================================
-   ADD / UPDATE PRODUCT
-========================================= */
+/* CLEAR FORM */
+
+function clearForm() {
+
+    productName.value = "";
+    productPrice.value = "";
+    productCategory.value = "";
+    productDescription.value = "";
+    productImage.value = "";
+
+    if (imageName) {
+        imageName.textContent = "No image selected";
+    }
+
+    if (imagePreview) {
+
+        imagePreview.src = "";
+        imagePreview.style.display = "none";
+
+    }
+
+    if (previewURL) {
+
+        URL.revokeObjectURL(previewURL);
+        previewURL = null;
+
+    }
+
+}
+
+
+/* ADD / UPDATE PRODUCT */
 
 if (saveProductBtn) {
 
-    saveProductBtn.addEventListener("click", function (e) {
+    saveProductBtn.addEventListener("click", async function(e) {
 
         e.preventDefault();
 
@@ -127,214 +171,147 @@ if (saveProductBtn) {
         const price = Number(productPrice.value);
         const category = productCategory.value;
         const description = productDescription.value.trim();
-        const file = productImage.files[0];
 
+        const imageFile = productImage.files[0];
 
-        // VALIDATION
+        const existingProduct = products.find(
+            product => product.id === editIndex
+        );
+
+        const image = imageFile
+            ? "images/" + imageFile.name
+            : existingProduct?.image || "";
 
         if (
             !name ||
             !price ||
             price <= 0 ||
             !category ||
-            !description
+            !description ||
+            !image
         ) {
 
             showMessage(
-                "Please enter all product details!",
+                "Please fill all fields and select an image!",
                 "red"
             );
 
             return;
+
         }
 
+        saveProductBtn.disabled = true;
+        saveProductBtn.textContent = "Saving...";
 
-        // UPDATE PRODUCT FUNCTION
+        try {
 
-        function saveUpdatedProduct(image) {
+            const productData = {
+                name,
+                price,
+                category,
+                description,
+                image
+            };
 
-            products[editIndex].name = name;
-            products[editIndex].price = price;
-            products[editIndex].category = category;
-            products[editIndex].description = description;
+            if (editIndex !== null) {
 
-            if (image) {
-                products[editIndex].image = image;
-            }
-
-            try {
-
-                localStorage.setItem(
-                    "salonProducts",
-                    JSON.stringify(products)
-                );
-
-                editIndex = -1;
-
-                saveProductBtn.textContent = "Save Product";
-
-                clearForm();
-
-                displayProducts();
+                await db.collection("products")
+                    .doc(String(editIndex))
+                    .update(productData);
 
                 showMessage("Product updated successfully!");
 
-            } catch (error) {
-
-                showMessage(
-                    "Storage full! Try a smaller image.",
-                    "red"
-                );
-
-            }
-
-        }
-
-
-        // EDIT EXISTING PRODUCT
-
-        if (editIndex !== -1) {
-
-            if (file) {
-
-                const reader = new FileReader();
-
-                reader.onload = function () {
-
-                    saveUpdatedProduct(reader.result);
-
-                };
-
-                reader.onerror = function () {
-
-                    showMessage("Image could not be loaded.", "red");
-
-                };
-
-                reader.readAsDataURL(file);
-
             } else {
 
-                saveUpdatedProduct(null);
+                const productId = String(Date.now());
 
-            }
-
-            return;
-        }
-
-
-        // ADD NEW PRODUCT
-
-        if (!file) {
-
-            showMessage(
-                "Please select a product image!",
-                "red"
-            );
-
-            return;
-        }
-
-
-        const reader = new FileReader();
-
-        reader.onload = function () {
-
-            const newProduct = {
-
-                id: Date.now(),
-
-                name: name,
-
-                price: price,
-
-                category: category,
-
-                description: description,
-
-                image: reader.result
-
-            };
-
-
-            products.push(newProduct);
-
-            try {
-
-                localStorage.setItem(
-                    "salonProducts",
-                    JSON.stringify(products)
-                );
-
-                clearForm();
-
-                displayProducts();
+                await db.collection("products")
+                    .doc(productId)
+                    .set({
+                        ...productData,
+                        id: productId
+                    });
 
                 showMessage("Product added successfully!");
 
-            } catch (error) {
-
-                products.pop();
-
-                showMessage(
-                    "Storage full! Try a smaller image.",
-                    "red"
-                );
-
             }
 
-        };
+            editIndex = null;
 
+            clearForm();
 
-        reader.onerror = function () {
+            saveProductBtn.textContent = "Save Product";
 
-            showMessage("Image could not be loaded.", "red");
+            await loadProducts();
 
-        };
+        }
 
-        reader.readAsDataURL(file);
+        catch (error) {
+
+            console.error(error);
+
+            showMessage(
+                "Error: " + error.message,
+                "red"
+            );
+
+        }
+
+        finally {
+
+            saveProductBtn.disabled = false;
+
+        }
 
     });
 
 }
 
 
-/* =========================================
-   CLEAR PRODUCT FORM
-========================================= */
+/* LOAD PRODUCTS */
+/* LOAD PRODUCTS */
+async function loadProducts() {
 
-function clearForm() {
+    // Pehle browser cache se products show karo
+    const cachedProducts = JSON.parse(
+        localStorage.getItem("salonProductsCache") || "[]"
+    );
 
-    if (productName) {
-        productName.value = "";
+    if (cachedProducts.length > 0) {
+        products = cachedProducts;
+        displayProducts();
+    } else {
+        productList.innerHTML = "<p>Loading products...</p>";
     }
 
-    if (productPrice) {
-        productPrice.value = "";
-    }
+    // Phir Firebase se latest products lao
+    try {
+        const snapshot = await db.collection("products").get();
 
-    if (productCategory) {
-        productCategory.value = "";
-    }
+        products = snapshot.docs.map(doc => ({
+            ...doc.data(),
+            id: doc.id
+        }));
 
-    if (productDescription) {
-        productDescription.value = "";
-    }
+        // Latest products browser mein save karo
+        localStorage.setItem(
+            "salonProductsCache",
+            JSON.stringify(products)
+        );
 
-    if (productImage) {
-        productImage.value = "";
-    }
+        displayProducts();
 
-    if (imageName) {
-        imageName.textContent = "No image selected";
-    }
+    } catch (error) {
+        console.error(error);
 
+        if (cachedProducts.length === 0) {
+            productList.innerHTML =
+                "<p>Products could not load. Please refresh.</p>";
+        }
+    }
 }
 
-
-/* =========================================
-   DISPLAY PRODUCTS
-========================================= */
+/* DISPLAY PRODUCTS */
 
 function displayProducts() {
 
@@ -347,8 +324,11 @@ function displayProducts() {
         productList.innerHTML =
             "<p>No products added yet.</p>";
 
-    }
+        updateDashboard();
 
+        return;
+
+    }
 
     products.forEach((product, index) => {
 
@@ -356,79 +336,46 @@ function displayProducts() {
 
         card.className = "admin-product-card";
 
-
-        // PRODUCT IMAGE
-
         const image = document.createElement("img");
 
         image.src = product.image;
-
         image.alt = product.name;
-
-
-        // PRODUCT NAME
 
         const heading = document.createElement("h3");
 
         heading.textContent = product.name;
 
-
-        // PRODUCT PRICE
-
         const price = document.createElement("p");
 
         price.textContent =
-            "PKR " + Number(product.price).toLocaleString("en-PK");
-
-
-        // PRODUCT CATEGORY
+            "PKR " +
+            Number(product.price).toLocaleString("en-PK");
 
         const category = document.createElement("p");
 
-        category.textContent = product.category || "beauty";
-
-
-        // PRODUCT DESCRIPTION
+        category.textContent = product.category;
 
         const description = document.createElement("p");
 
-        description.className = "admin-product-description";
-
-        description.textContent =
-            product.description || "No description added.";
-
-
-        // EDIT BUTTON
+        description.textContent = product.description;
 
         const editButton = document.createElement("button");
 
+        editButton.textContent = "Edit";
         editButton.className = "edit-btn";
 
-        editButton.innerHTML =
-            '<i class="fa-solid fa-pen"></i> Edit';
-
-        editButton.addEventListener("click", () => {
-
+        editButton.addEventListener("click", function() {
             editProduct(index);
-
         });
-
-
-        // DELETE BUTTON
 
         const deleteButton = document.createElement("button");
 
+        deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
 
-        deleteButton.innerHTML =
-            '<i class="fa-solid fa-trash"></i> Delete';
-
-        deleteButton.addEventListener("click", () => {
-
+        deleteButton.addEventListener("click", function() {
             deleteProduct(index);
-
         });
-
 
         card.append(
             image,
@@ -444,15 +391,12 @@ function displayProducts() {
 
     });
 
-
     updateDashboard();
 
 }
 
 
-/* =========================================
-   EDIT PRODUCT
-========================================= */
+/* EDIT PRODUCT */
 
 function editProduct(index) {
 
@@ -460,107 +404,99 @@ function editProduct(index) {
 
     if (!product) return;
 
-
     productName.value = product.name;
-
     productPrice.value = product.price;
+    productCategory.value = product.category;
+    productDescription.value = product.description;
 
-    productCategory.value = product.category || "beauty";
+    productImage.value = "";
 
-    productDescription.value = product.description || "";
-
-
-    editIndex = index;
+    editIndex = product.id;
 
     saveProductBtn.textContent = "Update Product";
 
-
     if (imageName) {
-
         imageName.textContent =
-            "Current image: " + product.name;
+            "Current image: " + product.image;
+    }
+
+    if (imagePreview) {
+
+        imagePreview.src = product.image;
+        imagePreview.style.display = "block";
 
     }
 
-
-    showMessage(
-        "Edit product details and click Update Product."
-    );
-
+    showMessage("Update the details and save.");
 
     productName.scrollIntoView({
-
         behavior: "smooth",
-
         block: "center"
-
     });
 
 }
 
 
-/* =========================================
-   DELETE PRODUCT
-========================================= */
+/* DELETE PRODUCT */
 
-function deleteProduct(index) {
+async function deleteProduct(index) {
+    const product = products[index];
+    if (!product) return;
 
-    if (!confirm("Are you sure you want to delete this product?")) {
+    const card = productList.children[index];
 
-        return;
+    // Remove previous confirmation if present
+    const oldConfirm = card.querySelector(".delete-confirm");
+    if (oldConfirm) return;
 
-    }
+    const confirmBox = document.createElement("div");
+    confirmBox.className = "delete-confirm";
 
+    confirmBox.innerHTML = `
+        <p>Are you sure you want to delete this product?</p>
+        <button class="confirm-yes">Yes, Delete</button>
+        <button class="confirm-no">Cancel</button>
+    `;
 
-    products.splice(index, 1);
+    card.appendChild(confirmBox);
 
+    confirmBox.querySelector(".confirm-yes").addEventListener("click", async function() {
+        try {
+            this.disabled = true;
+            this.textContent = "Deleting...";
 
-    localStorage.setItem(
-        "salonProducts",
-        JSON.stringify(products)
-    );
+            await db.collection("products").doc(String(product.id)).delete();
 
+            if (editIndex === product.id) {
+                editIndex = null;
+                clearForm();
+                saveProductBtn.textContent = "Save Product";
+            }
 
-    if (editIndex === index) {
+            await loadProducts();
+            showMessage("Product deleted successfully!");
+        } catch (error) {
+            console.error(error);
+            showMessage("Delete failed: " + error.message, "red");
+        }
+    });
 
-        editIndex = -1;
-
-        saveProductBtn.textContent = "Save Product";
-
-        clearForm();
-
-    }
-
-    else if (editIndex > index) {
-
-        editIndex--;
-
-    }
-
-
-    displayProducts();
-
-    showMessage("Product deleted successfully!");
-
+    confirmBox.querySelector(".confirm-no").addEventListener("click", function() {
+        confirmBox.remove();
+    });
 }
 
-
-/* =========================================
-   DISPLAY ORDERS
-========================================= */
+/* DISPLAY ORDERS */
 
 function displayOrders() {
 
     if (!ordersList) return;
 
-
     orders = JSON.parse(
         localStorage.getItem("salonOrders") || "[]"
     );
 
-
     ordersList.innerHTML = "";
-
 
     if (orders.length === 0) {
 
@@ -573,26 +509,16 @@ function displayOrders() {
 
     }
 
-
     orders.forEach((order, index) => {
 
         const row = document.createElement("tr");
 
-
-        // ORDER INFORMATION
-
         const values = [
-
             order.id || index + 1,
-
             order.customer || order.name || "Customer",
-
             order.product || order.title || "Product",
-
             order.price || 0
-
         ];
-
 
         values.forEach(value => {
 
@@ -604,35 +530,27 @@ function displayOrders() {
 
         });
 
-
-        // ORDER STATUS
-
         const statusCell = document.createElement("td");
 
         const statusSelect = document.createElement("select");
 
+        ["Pending", "Confirmed", "Delivered", "Cancelled"]
+            .forEach(status => {
 
-        ["Pending", "Confirmed", "Delivered", "Cancelled"].forEach(status => {
+                const option = document.createElement("option");
 
-            const option = document.createElement("option");
+                option.value = status;
+                option.textContent = status;
 
-            option.value = status;
+                if ((order.status || "Pending") === status) {
+                    option.selected = true;
+                }
 
-            option.textContent = status;
+                statusSelect.appendChild(option);
 
+            });
 
-            if ((order.status || "Pending") === status) {
-
-                option.selected = true;
-
-            }
-
-            statusSelect.appendChild(option);
-
-        });
-
-
-        statusSelect.addEventListener("change", function () {
+        statusSelect.addEventListener("change", function() {
 
             orders[index].status = this.value;
 
@@ -643,41 +561,31 @@ function displayOrders() {
 
         });
 
-
         statusCell.appendChild(statusSelect);
 
         row.appendChild(statusCell);
-
-
-        // DELETE ORDER
 
         const actionCell = document.createElement("td");
 
         const deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";
-
         deleteButton.className = "delete-btn";
 
-
-        deleteButton.addEventListener("click", function () {
+        deleteButton.addEventListener("click", function() {
 
             if (!confirm("Delete this order?")) return;
 
-
             orders.splice(index, 1);
-
 
             localStorage.setItem(
                 "salonOrders",
                 JSON.stringify(orders)
             );
 
-
             displayOrders();
 
         });
-
 
         actionCell.appendChild(deleteButton);
 
@@ -687,17 +595,12 @@ function displayOrders() {
 
     });
 
-
     updateDashboard();
 
 }
 
 
-/* =========================================
-   WHATSAPP SETTINGS
-========================================= */
-
-// LOAD SAVED NUMBER
+/* WHATSAPP SETTINGS */
 
 if (whatsappNumber) {
 
@@ -707,14 +610,12 @@ if (whatsappNumber) {
 }
 
 
-// SAVE WHATSAPP NUMBER
-
 if (saveWhatsappBtn) {
 
-    saveWhatsappBtn.addEventListener("click", function () {
+    saveWhatsappBtn.addEventListener("click", function() {
 
-        const number = whatsappNumber.value.replace(/\D/g, "");
-
+        const number =
+            whatsappNumber.value.replace(/\D/g, "");
 
         if (!/^92\d{10}$/.test(number)) {
 
@@ -731,12 +632,7 @@ if (saveWhatsappBtn) {
 
         }
 
-
-        localStorage.setItem(
-            "salonWhatsappNumber",
-            number
-        );
-
+        localStorage.setItem("salonWhatsappNumber", number);
 
         if (whatsappMessage) {
 
@@ -752,14 +648,12 @@ if (saveWhatsappBtn) {
 }
 
 
-// TEST WHATSAPP
-
 if (testWhatsappBtn) {
 
-    testWhatsappBtn.addEventListener("click", function () {
+    testWhatsappBtn.addEventListener("click", function() {
 
-        const number = localStorage.getItem("salonWhatsappNumber");
-
+        const number =
+            localStorage.getItem("salonWhatsappNumber");
 
         if (!number) {
 
@@ -776,15 +670,12 @@ if (testWhatsappBtn) {
 
         }
 
-
         const message =
             "Hello! This is a test message from Blush & Bloom Salon.";
-
 
         const url =
             "https://wa.me/" + number +
             "?text=" + encodeURIComponent(message);
-
 
         window.open(url, "_blank");
 
@@ -793,11 +684,9 @@ if (testWhatsappBtn) {
 }
 
 
-/* =========================================
-   INITIAL LOAD
-========================================= */
+/* INITIAL LOAD */
 
-displayProducts();
+loadProducts();
 
 displayOrders();
 

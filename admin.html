@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -36,6 +37,7 @@
                 <i class="fa-solid fa-box"></i>
                 Products
             </a>
+
             <a href="shop.html">
                 <i class="fa-solid fa-store"></i>
                 Shop
@@ -79,6 +81,8 @@
     <!-- MAIN CONTENT -->
 
     <main class="main-content">
+
+        <!-- HEADER -->
 
         <header class="admin-header">
 
@@ -138,12 +142,23 @@
 
                 <!-- PRODUCT NAME -->
 
-                <input type="text" id="product-name" placeholder="Product Name" required>
+                <input
+                    type="text"
+                    id="product-name"
+                    placeholder="Product Name"
+                    required
+                >
 
 
                 <!-- PRODUCT PRICE -->
 
-                <input type="number" id="product-price" placeholder="Product Price (PKR)" min="1" required>
+                <input
+                    type="number"
+                    id="product-price"
+                    placeholder="Product Price (PKR)"
+                    min="1"
+                    required
+                >
 
 
                 <!-- PRODUCT CATEGORY -->
@@ -152,24 +167,23 @@
 
                     <option value="">Select Product Category</option>
 
-                    <option value="beauty">
-                        Makeup
-                    </option>
+                    <option value="beauty">Makeup</option>
 
-                    <option value="skin-care">
-                        Skincare
-                    </option>
+                    <option value="skin-care">Skincare</option>
 
-                    <option value="fragrances">
-                        Fragrances
-                    </option>
+                    <option value="fragrances">Fragrances</option>
 
                 </select>
 
+
                 <!-- PRODUCT DESCRIPTION -->
 
-                <textarea id="product-description" placeholder="Write product description..." rows="4" required>
-</textarea>
+                <textarea
+                    id="product-description"
+                    placeholder="Write product description..."
+                    rows="4"
+                    required
+                ></textarea>
 
 
                 <!-- PRODUCT IMAGE -->
@@ -182,9 +196,29 @@
 
                 </label>
 
-                <input type="file" id="product-image" accept="image/*" hidden>
+                <input
+                    type="file"
+                    id="product-image"
+                    accept="image/*"
+                >
 
                 <p id="image-name">No image selected</p>
+
+                <!-- IMAGE PREVIEW -->
+
+                <img
+                    id="image-preview"
+                    src=""
+                    alt="Product Preview"
+                    style="
+                        display: none;
+                        width: 110px;
+                        height: 110px;
+                        object-fit: cover;
+                        border-radius: 10px;
+                        margin-top: 10px;
+                    "
+                >
 
 
                 <!-- SAVE BUTTON -->
@@ -247,26 +281,26 @@
 
         </section>
 
-        <!-- ORDERS SECTION -->
-        <section class="admin-section" id="orders">
-            <!-- Tumhara existing orders HTML -->
-        </section>
-
 
         <!-- WHATSAPP SETTINGS -->
+
         <section class="admin-section" id="whatsapp-settings">
 
             <h2>WhatsApp Settings</h2>
 
             <p>Manage your salon WhatsApp number.</p>
 
-            <input type="tel" id="whatsapp-number" placeholder="923001234567">
+            <input
+                type="tel"
+                id="whatsapp-number"
+                placeholder="923001234567"
+            >
 
-            <button id="save-whatsapp">
+            <button type="button" id="save-whatsapp">
                 Save Number
             </button>
 
-            <button id="test-whatsapp">
+            <button type="button" id="test-whatsapp">
                 Test WhatsApp
             </button>
 
@@ -277,9 +311,17 @@
     </main>
 
 
+    <!-- FIREBASE -->
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 
-    <!-- JAVASCRIPT -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="./firebase-config.js"></script>
+
+    <script src="./admin-guard.js"></script>
 
     <script src="./admin.js"></script>
 

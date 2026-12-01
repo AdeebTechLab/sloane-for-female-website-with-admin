@@ -562,6 +562,50 @@ td select {
 }
 
 
+.admin-product-card {
+    position: relative;
+}
+
+.delete-confirm {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 10;
+    padding: 12px 8px;
+    background: rgba(255, 248, 245, 0.96);
+    border: 1px solid #C47E83;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.delete-confirm p {
+    color: #633B2C;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.delete-confirm button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.confirm-yes {
+    background: #a94442;
+    color: white;
+}
+
+.confirm-no {
+    background: #eadbd5;
+    color: #633B2C;
+}
+
+
 /* =========================================
    RESPONSIVE - TABLET 768px
 ========================================= */
